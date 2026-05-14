@@ -1,0 +1,41 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A hyperlocal product listed by an artisan",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the product" },
+        "price": { "type": "number", "description": "Price in local currency" },
+        "category": { "type": "string", "description": "Category (e.g., Pottery, Textiles, Jewelry)" },
+        "imageUrl": { "type": "string", "description": "URL of the product image" },
+        "artisanId": { "type": "string", "description": "UID of the artisan who created the product" },
+        "artisanName": { "type": "string", "description": "Name of the artisan" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of creation" }
+      },
+      "required": ["name", "price", "category", "imageUrl", "artisanId", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "description": "User email address" },
+        "role": { "type": "string", "enum": ["artisan", "buyer"], "description": "Role of the user" },
+        "name": { "type": "string", "description": "Display name of the user" }
+      },
+      "required": ["uid", "email", "role", "name"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of all products in the marketplace"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Collection of user profiles"
+    }
+  }
+}
